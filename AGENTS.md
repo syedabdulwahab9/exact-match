@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Site copy lives in `src/content/site.ts`; routes render it. Why: one place to update wording once the institution approves it.
+- Unconfirmed details render through `Pending` / `DraftNote` in `src/components/site/parts.tsx`, never as invented values. Why: the brief forbids invented details.
+- Every route sets its head via `pageHead()` in `src/lib/seo.ts`. Why: unique titles and descriptions per page.
+- Contact form: schema in `src/lib/contact.ts` is shared by the form and the `submitEnquiry` server function; rows go to `contact_enquiries`, which is insert-only for visitors. Why: server-side validation and restricted access to submissions.
+- Shared header/footer live in `src/components/site/layout.tsx`, rendered from `__root.tsx`. Why: consistent navigation on every page.
