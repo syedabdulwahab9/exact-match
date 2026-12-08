@@ -35,7 +35,7 @@ export const Route = createFileRoute("/programmes/$slug")({
   errorComponent: ({ error }: ErrorComponentProps) => (
     <Section>
       <h1 className="text-3xl">This page didn’t load</h1>
-      <p className="mt-3 text-muted-foreground">{error.message}</p>
+      <p className="mt-3 text-muted-foreground">{error instanceof Error ? "Please try again in a moment." : "Please try again."}</p>
     </Section>
   ),
 });
